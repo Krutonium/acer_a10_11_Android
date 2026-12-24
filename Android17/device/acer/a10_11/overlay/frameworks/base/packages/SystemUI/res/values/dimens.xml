@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="physical_charger_port_location_normalized_x"
+          type="dimen" format="float">0.55</item>
+    <item name="physical_charger_port_location_normalized_y"
+          type="dimen" format="float">0.0</item>
+</resources>

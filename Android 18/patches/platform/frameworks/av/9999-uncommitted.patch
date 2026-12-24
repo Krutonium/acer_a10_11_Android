@@ -1,0 +1,18 @@
+diff --git a/services/camera/libcameraservice/CameraService.cpp b/services/camera/libcameraservice/CameraService.cpp
+index 506668e6c6..bcc827a9cc 100644
+--- a/services/camera/libcameraservice/CameraService.cpp
++++ b/services/camera/libcameraservice/CameraService.cpp
+@@ -5915,6 +5915,13 @@ status_t CameraService::ServiceListener::initialize(bool isProcessLocalTest) {
+         ALOGV("ServiceListener add frozen state change callback");
+         mFrozenCallback = sp<CameraFrozenStateCallback>::make(this, mListenerPid);
+         ret = remoteBinder->addFrozenStateChangeCallback(mFrozenCallback);
++        if (ret == INVALID_OPERATION) {
++            // Older kernel binder drivers do not support freeze notifications.
++            // Continue without freeze awareness rather than failing listener registration.
++            ALOGW("ServiceListener freeze notification unsupported; continuing without it");
++            mFrozenCallback.clear();
++            ret = NO_ERROR;
++        }
+     }
+     return ret;
+ }

@@ -1,6 +1,6 @@
 # Product definition for the Acer A10-11 (Android 17 GSI-style build).
 #
-# Build with:  lunch aosp_a10_11 aosp_current userdebug
+# Build with:  lunch aosp_a10_11-trunk_staging-userdebug
 
 # --- Base product ----------------------------------------------------------
 $(call inherit-product, device/generic/common/gsi_arm64.mk)
@@ -16,7 +16,11 @@ PRODUCT_MANUFACTURER := Acer
 PRODUCT_MODEL        := Tattoo A10-11
 PRODUCT_MARKETNAME   := Acer A10-11
 
-# --- Make the system partition report the Acer identity ---------------------
+# --- Overlays for Device Quirks --------------------------------------------
+DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
+
+
+# --- Make the system partition report the Acer identity --------------------
 PRODUCT_SYSTEM_MODEL        := $(PRODUCT_MODEL)
 PRODUCT_SYSTEM_BRAND        := $(PRODUCT_BRAND)
 PRODUCT_SYSTEM_MANUFACTURER := $(PRODUCT_MANUFACTURER)
@@ -42,6 +46,5 @@ PRODUCT_PACKAGES := $(filter-out \
 # --- Branding --------------------------------------------------------------
 # Defined in device/acer/a10_11/Android.bp. Must come after the filter-out.
 PRODUCT_PACKAGES += bootanimation-a10-11
-PRODUCT_PACKAGE_OVERLAYS += device/acer/a10_11/overlay
 
 

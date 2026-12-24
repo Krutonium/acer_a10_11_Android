@@ -16,6 +16,10 @@ PRODUCT_MANUFACTURER := Acer
 PRODUCT_MODEL        := Tattoo A10-11
 PRODUCT_MARKETNAME   := Acer A10-11
 
+# --- Overlays for Device Quirks --------------------------------------------
+DEVICE_PACKKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
+
+
 # --- Make the system partition report the Acer identity ---------------------
 PRODUCT_SYSTEM_MODEL        := $(PRODUCT_MODEL)
 PRODUCT_SYSTEM_BRAND        := $(PRODUCT_BRAND)
