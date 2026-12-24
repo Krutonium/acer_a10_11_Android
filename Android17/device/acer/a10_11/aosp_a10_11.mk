@@ -21,6 +21,12 @@ PRODUCT_SYSTEM_MODEL        := $(PRODUCT_MODEL)
 PRODUCT_SYSTEM_BRAND        := $(PRODUCT_BRAND)
 PRODUCT_SYSTEM_MANUFACTURER := $(PRODUCT_MANUFACTURER)
 
+# --- Bluetooth profiles ----------------------------------------------------
+PRODUCT_PRODUCT_PROPERTIES += \
+    bluetooth.profile.a2dp.source.enabled=true \
+    bluetooth.profile.a2dp.sink.enabled=false \
+    bluetooth.profile.avrcp.target.enabled=true
+
 # --- Make the model win over the Android 12 vendor's value -----------------
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.product.property_source_order=product,system_ext,odm,vendor,system
@@ -37,3 +43,5 @@ PRODUCT_PACKAGES := $(filter-out \
 # Defined in device/acer/a10_11/Android.bp. Must come after the filter-out.
 PRODUCT_PACKAGES += bootanimation-a10-11
 PRODUCT_PACKAGE_OVERLAYS += device/acer/a10_11/overlay
+
+
